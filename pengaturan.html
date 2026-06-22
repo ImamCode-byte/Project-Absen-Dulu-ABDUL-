@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin | Pengaturan Sistem</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .admin-layout {
+            display: flex;
+            min-height: calc(100vh - 80px);
+        }
+
+        .sidebar {
+            width: 250px;
+            background: var(--bg-card);
+            border-right: 1px solid var(--glass-border);
+            padding: 2rem 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .sidebar-link {
+            padding: 0.75rem 1rem;
+            border-radius: var(--radius-md);
+            color: var(--slate);
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            transition: all 0.3s ease;
+        }
+
+        .sidebar-link:hover,
+        .sidebar-link.active {
+            background: rgba(16, 110, 190, 0.1);
+            color: var(--primary);
+        }
+
+        .main-content {
+            flex: 1;
+            padding: 2rem;
+            overflow-y: auto;
+        }
+
+        .settings-section {
+            padding-bottom: 2rem;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .settings-section:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        /* Toggle switch */
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 24px;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: var(--slate-light);
+            transition: .4s;
+            border-radius: 24px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 18px;
+            width: 18px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked+.slider {
+            background-color: var(--primary);
+        }
+
+        input:checked+.slider:before {
+            transform: translateX(26px);
+        }
+
+        @media (max-width: 768px) {
+            .admin-layout {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                border-right: none;
+                border-bottom: 1px solid var(--glass-border);
+                flex-direction: row;
+                overflow-x: auto;
+                padding: 1rem;
+            }
+
+            .sidebar-link {
+                white-space: nowrap;
+            }
+
+            .main-content {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="container flex justify-between items-center" style="max-width: 100%;">
+            <div class="nav-brand px-6"><img src="../assets/logo.png" alt="Abdul" style="height: 40px; width: auto;"> <span class="text-slate text-sm ml-2 font-normal">|
+                    Admin Panel</span></div>
+            <div class="flex items-center gap-4 px-6">
+                <span class="text-sm font-medium">Administrator</span>
+                <a href="../index.html" class="btn btn-outline"
+                    style="padding: 0.25rem 0.75rem; font-size: 0.875rem;">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="admin-layout animate-fade-in">
+        <aside class="sidebar">
+            <a href="dashboard.html" class="sidebar-link">
+                <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z">
+                    </path>
+                </svg>
+                Dasbor
+            </a>
+            <a href="data-siswa.html" class="sidebar-link">
+                <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                Data Siswa
+            </a>
+            <a href="data-guru.html" class="sidebar-link">
+                <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                Data Guru
+            </a>
+            <a href="data-admin.html" class="sidebar-link">
+                <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+                Data Admin
+            </a>
+            <a href="data-jadwal.html" class="sidebar-link">
+                <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z">
+                    </path>
+                </svg>
+                Data Jadwal
+            </a>
+            <a href="laporan.html" class="sidebar-link">
+                <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z">
+                    </path>
+                </svg>
+                Laporan & Export
+            </a>
+            <a href="pengaturan.html" class="sidebar-link active">
+                <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z">
+                    </path>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                </svg>
+                Pengaturan
+            </a>
+        </aside>
+
+        <main class="main-content">
+            <div class="mb-6">
+                <h2>Pengaturan Sistem</h2>
+                <p class="text-slate mt-1">Konfigurasi preferensi aplikasi, tahun ajaran, dan notifikasi.</p>
+            </div>
+
+            <form id="settingsForm">
+                <div class="glass-card">
+
+                    <div class="settings-section">
+                        <h3 class="mb-4">Profil Sekolah</h3>
+                        <div class="flex flex-col gap-4 max-w-2xl">
+                            <div class="form-group mb-0">
+                                <label class="form-label">Nama Sekolah</label>
+                                <input type="text" id="nama_sekolah" class="form-control" value="SMA Nusantara">
+                            </div>
+                            <div class="form-group mb-0">
+                                <label class="form-label">Tahun Ajaran Aktif</label>
+                                <select id="tahun_ajaran_aktif" class="form-control">
+                                    <option value="2025/2026">2025/2026 Ganjil</option>
+                                    <option value="2025/2026-genap" selected>2025/2026 Genap</option>
+                                    <option value="2026/2027">2026/2027 Ganjil</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="settings-section">
+                        <h3 class="mb-4">Pengaturan QR Code</h3>
+                        <div class="flex flex-col gap-4 max-w-2xl">
+                            <div
+                                class="flex justify-between items-center bg-white p-4 rounded-lg border border-[var(--glass-border)]">
+                                <div>
+                                    <div class="font-bold mb-1">Batas Waktu Scan</div>
+                                    <div class="text-sm text-slate">Durasi maksimal (dalam menit) sesi absensi berjalan
+                                        di
+                                        kelas.</div>
+                                </div>
+                                <input type="number" id="durasi_qr_menit" class="form-control" value="5"
+                                    style="width: 80px; text-align: center;">
+                            </div>
+
+                            <div
+                                class="flex justify-between items-center bg-white p-4 rounded-lg border border-[var(--glass-border)]">
+                                <div>
+                                    <div class="font-bold mb-1">Auto-Refresh QR Code</div>
+                                    <div class="text-sm text-slate">Sistem akan memperbarui QR Code setiap beberapa
+                                        detik
+                                        untuk cegah kecurangan layar.</div>
+                                </div>
+                                <label class="switch">
+                                    <input type="checkbox" id="auto_refresh_qr" checked>
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="settings-section">
+                        <h3 class="mb-4">Notifikasi Orang Tua</h3>
+                        <div class="flex flex-col gap-4 max-w-2xl">
+                            <div
+                                class="flex justify-between items-center bg-white p-4 rounded-lg border border-[var(--glass-border)]">
+                                <div>
+                                    <div class="font-bold mb-1">Kirim Notifikasi Absen (WhatsApp/Email)</div>
+                                    <div class="text-sm text-slate">Orang tua akan menerima pesan saat anak terdata
+                                        tidak
+                                        hadir (Alpa).</div>
+                                </div>
+                                <label class="switch">
+                                    <input type="checkbox" id="notif_ortu_aktif" checked>
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="settings-section">
+                        <h3 class="mb-4">⏱️ Pengaturan Keterlambatan Siswa</h3>
+                        <div class="flex flex-col gap-4 max-w-2xl">
+                            <div
+                                class="flex justify-between items-center bg-white p-4 rounded-lg border border-[var(--glass-border)]">
+                                <div>
+                                    <div class="font-bold mb-1">Toleransi Tepat Waktu</div>
+                                    <div class="text-sm text-slate">Siswa yang melakukan scan QR dalam rentang <strong>0
+                                            menit</strong> hingga batas menit di bawah ini sejak <strong>jam mulai
+                                            kelas</strong> akan dikategorikan <span
+                                            style="color: var(--success); font-weight: 600;">✅ Tepat Waktu</span>. Lewat
+                                        dari batas ini dikategorikan <span style="color: #F59E0B; font-weight: 600;">⚠️
+                                            Terlambat</span>.</div>
+                                </div>
+                                <div style="display: flex; align-items: center; gap: 0.5rem;">
+                                    <input type="number" id="toleransi_terlambat_menit" class="form-control" value="30"
+                                        min="1" max="120" style="width: 80px; text-align: center;">
+                                    <span class="text-sm text-slate">menit</span>
+                                </div>
+                            </div>
+                            <div class="text-sm text-slate"
+                                style="padding: 0.75rem 1rem; background: rgba(16,110,190,0.07); border-radius: var(--radius-md); border-left: 3px solid var(--primary);">
+                                💡 <strong>Contoh:</strong> Jika diisi <strong>30</strong>, maka siswa yang scan dalam
+                                30 menit pertama sejak kelas dimulai = <em>Tepat Waktu</em>. Lebih dari 30 menit =
+                                <em>Terlambat</em>.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-6">
+                        <button type="submit" class="btn btn-primary">
+                            Simpan Perubahan
+                        </button>
+                    </div>
+
+                </div>
+            </form>
+
+        </main>
+    </div>
+
+    <script src="../js/main.js?v=8"></script>
+    <script src="../js/admin-pengaturan.js?v=8"></script>
+</body>
+
+</html>

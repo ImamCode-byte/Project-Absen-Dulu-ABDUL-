@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Siswa | Scan QR Absensi</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script>
+    <style>
+        /* ===== Layout ===== */
+        .scan-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            min-height: calc(100vh - 80px);
+            padding: 1.25rem 1rem 2rem;
+        }
+
+        /* ===== Permission Screen ===== */
+        #permScreen {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            gap: 1.25rem;
+            width: 100%;
+            max-width: 380px;
+            padding: 2.5rem 1.5rem;
+        }
+
+        .perm-icon {
+            width: 88px;
+            height: 88px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(108, 99, 255, 0.18), rgba(168, 85, 247, 0.18));
+            border: 2px solid rgba(108, 99, 255, 0.35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 0.5rem;
+            animation: pulseIcon 2.5s infinite ease-in-out;
+        }
+
+        .perm-icon svg {
+            color: var(--accent, #6c63ff);
+        }
+
+        @keyframes pulseIcon {
+
+            0%,
+            100% {
+                box-shadow: 0 0 0 0 rgba(108, 99, 255, 0.3);
+            }
+
+            50% {
+                box-shadow: 0 0 0 14px rgba(108, 99, 255, 0);
+            }
+        }
+
+        #permScreen h3 {
+            margin: 0;
+            font-size: 1.2rem;
+        }
+
+        #permScreen p {
+            margin: 0;
+            opacity: 0.7;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        #allowCameraBtn {
+            display: flex;
+            align-items: center;
+            gap: 0.55rem;
+            font-size: 1rem;
+            padding: 0.85rem 2rem;
+            width: 100%;
+            justify-content: center;
+        }
+
+        /* ===== Error Box ===== */
+        #errorBox {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 1.25rem;
+            width: 100%;
+            max-width: 380px;
+            padding: 2rem 1.5rem;
+        }
+
+        .error-icon {
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            background: rgba(239, 68, 68, 0.12);
+            border: 2px solid rgba(239, 68, 68, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #errorMsg {
+            font-size: 0.88rem;
+            line-height: 1.6;
+            opacity: 0.85;
+            margin: 0;
+        }
+
+        .error-hint {
+            font-size: 0.8rem;
+            opacity: 0.6;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            padding: 0.75rem 1rem;
+            text-align: left;
+            width: 100%;
+        }
+
+        .error-hint ol {
+            margin: 0.4rem 0 0 1.2rem;
+            padding: 0;
+        }
+
+        .error-hint li {
+            margin-bottom: 0.3rem;
+        }
+
+        #retryBtn {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            width: 100%;
+            justify-content: center;
+        }
+
+        /* ===== Scan Area ===== */
+        #scanArea {
+            display: none;
+            width: 100%;
+            max-width: 460px;
+        }
+
+        .scanner-container {
+            width: 100%;
+            position: relative;
+            background: #000;
+            border-radius: var(--radius-lg, 16px);
+            overflow: hidden;
+            aspect-ratio: 1 / 1;
+            min-height: 280px;
+        }
+
+        /* Sembunyikan semua UI default html5-qrcode via CSS */
+        #reader {
+            width: 100% !important;
+            height: 100% !important;
+            position: absolute;
+            top: 0;
+            left: 0;
+            border: none !important;
+            background: transparent !important;
+        }
+
+        #reader video {
+            width: 100% !important;
+            height: 100% !important;
+            object-fit: cover !important;
+            display: block !important;
+            border-radius: 0 !important;
+        }
+
+        #reader>div:not(:has(video)):not(:has(canvas)),
+        #reader img,
+        #reader button,
+        #reader select,
+        #reader input,
+        #reader br {
+            display: none !important;
+            height: 0 !important;
+        }
+
+        /* ===== Overlay Bingkai ===== */
+        #scanOverlay {
+            position: absolute;
+            inset: 0;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        .scan-box {
+            width: 210px;
+            height: 210px;
+            border: 1.5px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            box-shadow: 0 0 0 100vmax rgba(0, 0, 0, 0.52);
+            position: relative;
+        }
+
+        .scan-box::before,
+        .scan-box::after,
+        .scan-box span::before,
+        .scan-box span::after {
+            content: '';
+            position: absolute;
+            width: 32px;
+            height: 32px;
+            border-color: var(--accent, #6c63ff);
+            border-style: solid;
+        }
+
+        .scan-box::before {
+            top: -2px;
+            left: -2px;
+            border-width: 4px 0 0 4px;
+            border-radius: 14px 0 0 0;
+        }
+
+        .scan-box::after {
+            top: -2px;
+            right: -2px;
+            border-width: 4px 4px 0 0;
+            border-radius: 0 14px 0 0;
+        }
+
+        .scan-box span::before {
+            bottom: -2px;
+            left: -2px;
+            border-width: 0 0 4px 4px;
+            border-radius: 0 0 0 14px;
+        }
+
+        .scan-box span::after {
+            bottom: -2px;
+            right: -2px;
+            border-width: 0 4px 4px 0;
+            border-radius: 0 0 14px 0;
+        }
+
+        .scan-line {
+            position: absolute;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--accent, #6c63ff), transparent);
+            box-shadow: 0 0 8px var(--accent, #6c63ff);
+            animation: scanAnim 2.2s infinite ease-in-out;
+        }
+
+        @keyframes scanAnim {
+            0% {
+                top: 0%;
+                opacity: 1;
+            }
+
+            48% {
+                opacity: 1;
+            }
+
+            50% {
+                top: 100%;
+                opacity: 0;
+            }
+
+            52% {
+                top: 0%;
+                opacity: 0;
+            }
+
+            54% {
+                opacity: 1;
+            }
+
+            100% {
+                top: 100%;
+            }
+        }
+
+        /* ===== Camera Loader ===== */
+        #cameraLoader {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0, 0, 0, 0.75);
+            z-index: 5;
+        }
+
+        .spinner {
+            width: 42px;
+            height: 42px;
+            border: 3px solid rgba(255, 255, 255, 0.15);
+            border-top-color: var(--accent, #6c63ff);
+            border-radius: 50%;
+            animation: spin 0.75s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        #cameraLoader p {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.82rem;
+            margin: 0;
+        }
+
+        /* ===== Switch button ===== */
+        #switchCameraBtn {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 0.85rem;
+            width: 100%;
+            justify-content: center;
+        }
+
+        /* ===== Modal ===== */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(5px);
+            z-index: 100;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            text-align: center;
+            max-width: 400px;
+            width: 100%;
+        }
+
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success, #10b981);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="container flex items-center">
+            <a href="dashboard.html" class="btn btn-outline" style="padding:0.5rem;border:none;">
+                <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                </svg>
+            </a>
+            <div class="nav-brand" style="margin-left:1rem;">Scan QR</div>
+        </div>
+    </nav>
+
+    <main class="container animate-fade-in">
+        <div class="scan-wrapper">
+            <div class="text-center mb-6">
+                <h2>Absen dengan QR Code</h2>
+                <p>Arahkan kamera ke QR code yang ditampilkan guru.</p>
+            </div>
+
+            <!-- ① Layar minta izin kamera -->
+            <div id="permScreen" class="glass-card">
+                <div class="perm-icon">
+                    <svg width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.8"
+                        viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M15 10l4.553-2.069A1 1 0 0121 8.82v6.36a1 1 0 01-1.447.894L15 14M3 8a2 2 0 012-2h10a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V8z" />
+                    </svg>
+                </div>
+                <h3>Izinkan Akses Kamera</h3>
+                <p>Aplikasi memerlukan akses kamera untuk memindai QR code kehadiran Anda.</p>
+                <button id="allowCameraBtn" class="btn btn-primary">
+                    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M15 10l4.553-2.069A1 1 0 0121 8.82v6.36a1 1 0 01-1.447.894L15 14M3 8a2 2 0 012-2h10a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V8z" />
+                    </svg>
+                    Izinkan Kamera
+                </button>
+                <p style="font-size:0.78rem;opacity:0.5;">Browser akan menampilkan dialog konfirmasi izin kamera.</p>
+            </div>
+
+            <!-- ② Error / izin ditolak -->
+            <div id="errorBox" class="glass-card">
+                <div class="error-icon">
+                    <svg width="36" height="36" fill="none" stroke="#ef4444" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M12 9v4m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" />
+                    </svg>
+                </div>
+                <p id="errorMsg">Terjadi kesalahan.</p>
+                <div class="error-hint" id="permHint">
+                    <strong>Cara mengizinkan di Chrome:</strong>
+                    <ol>
+                        <li>Tap ikon 🔒 di address bar</li>
+                        <li>Pilih <b>Izin situs</b></li>
+                        <li>Cari <b>Kamera</b> → ubah ke <b>Izinkan</b></li>
+                        <li>Muat ulang halaman ini</li>
+                    </ol>
+                </div>
+                <button id="retryBtn" class="btn btn-outline">
+                    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                    </svg>
+                    Coba Lagi
+                </button>
+            </div>
+
+            <!-- ③ Area kamera scanner -->
+            <div id="scanArea">
+                <div class="glass-card scanner-container" style="padding:0;">
+                    <!-- Loading spinner -->
+                    <div id="cameraLoader">
+                        <div class="spinner"></div>
+                        <p>Membuka kamera…</p>
+                    </div>
+                    <!-- Reader QR -->
+                    <div id="reader"></div>
+                    <!-- Overlay bingkai scan -->
+                    <div id="scanOverlay">
+                        <div class="scan-box">
+                            <span></span>
+                            <div class="scan-line"></div>
+                        </div>
+                    </div>
+                </div>
+                <button id="switchCameraBtn" class="btn btn-outline">
+                    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                    </svg>
+                    Ganti Kamera
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Success Modal -->
+    <div class="modal" id="successModal">
+        <div class="glass-card modal-content animate-fade-in">
+            <div class="success-icon">
+                <svg width="40" height="40" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                </svg>
+            </div>
+            <h2 class="mb-2">Absen Berhasil!</h2>
+            <p class="mb-6">Kehadiran Anda pada mata pelajaran <strong id="subjectName">Matematika</strong> telah
+                tercatat.</p>
+            <a href="dashboard.html" class="btn btn-primary btn-block">Kembali ke Dasbor</a>
+        </div>
+    </div>
+
+    <script src="../js/main.js?v=4"></script>
+    <script src="../js/student-scan.js?v=4"></script>
+</body>
+
+</html>

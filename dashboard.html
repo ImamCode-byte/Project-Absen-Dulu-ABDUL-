@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Siswa | Dasbor Absensi</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="container flex justify-between items-center">
+            <div class="nav-brand"><img src="../assets/logo.png" alt="Abdul" style="height: 40px; width: auto;"></div>
+            <div class="flex items-center gap-4">
+                <span class="text-sm font-medium">Budi Santoso</span>
+                <a href="../index.html" class="btn btn-outline" style="padding: 0.25rem 0.75rem; font-size: 0.875rem;">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container mt-8 animate-fade-in">
+        <div class="flex justify-between items-center mb-6">
+            <div>
+                <h2>Selamat Datang, Budi!</h2>
+                <p id="currentDate" class="mt-2"></p>
+            </div>
+            <a href="scan.html" class="btn btn-accent">
+                <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm14 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"></path></svg>
+                Scan QR Absen
+            </a>
+        </div>
+
+        <div class="dashboard-grid mb-8">
+            <div class="glass-card stat-card">
+                <div class="stat-icon primary">H</div>
+                <div class="stat-info">
+                    <h4>Total Hadir</h4>
+                    <div class="value">42</div>
+                </div>
+            </div>
+            <div class="glass-card stat-card">
+                <div class="stat-icon warning">I</div>
+                <div class="stat-info">
+                    <h4>Total Izin/Sakit</h4>
+                    <div class="value">2</div>
+                </div>
+            </div>
+            <div class="glass-card stat-card">
+                <div class="stat-icon error">A</div>
+                <div class="stat-info">
+                    <h4>Total Alpa</h4>
+                    <div class="value">0</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="glass-card">
+            <h3 class="mb-4">Riwayat Kehadiran Terbaru</h3>
+            <div class="table-container">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Tanggal</th>
+                            <th>Mata Pelajaran</th>
+                            <th>Waktu Scan</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>19 Juni 2026</td>
+                            <td>Matematika</td>
+                            <td>07:15 WIB</td>
+                            <td><span class="badge badge-success">Hadir</span></td>
+                        </tr>
+                        <tr>
+                            <td>18 Juni 2026</td>
+                            <td>Bahasa Inggris</td>
+                            <td>08:00 WIB</td>
+                            <td><span class="badge badge-success">Hadir</span></td>
+                        </tr>
+                        <tr>
+                            <td>17 Juni 2026</td>
+                            <td>Fisika</td>
+                            <td>-</td>
+                            <td><span class="badge badge-warning">Izin</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <script src="../js/main.js?v=4"></script>
+    <script src="../js/student-dashboard.js?v=4"></script>
+</body>
+</html>

@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin | Data Jadwal Pelajaran</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .admin-layout {
+            display: flex;
+            min-height: calc(100vh - 80px); /* minus navbar */
+        }
+
+        .sidebar {
+            width: 250px;
+            background: var(--bg-card);
+            border-right: 1px solid var(--glass-border);
+            padding: 2rem 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .sidebar-link {
+            padding: 0.75rem 1rem;
+            border-radius: var(--radius-md);
+            color: var(--slate);
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            transition: all 0.3s ease;
+        }
+
+        .sidebar-link:hover, .sidebar-link.active {
+            background: rgba(16, 110, 190, 0.1);
+            color: var(--primary);
+        }
+
+        .main-content {
+            flex: 1;
+            padding: 2rem;
+            overflow-y: auto;
+        }
+
+        @media (max-width: 768px) {
+            .admin-layout {
+                flex-direction: column;
+            }
+            .sidebar {
+                width: 100%;
+                border-right: none;
+                border-bottom: 1px solid var(--glass-border);
+                flex-direction: row;
+                overflow-x: auto;
+                padding: 1rem;
+            }
+            .sidebar-link {
+                white-space: nowrap;
+            }
+            .main-content {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="container flex justify-between items-center" style="max-width: 100%;">
+            <div class="nav-brand px-6"><img src="../assets/logo.png" alt="Abdul" style="height: 40px; width: auto;"> <span class="text-slate text-sm ml-2 font-normal">| Admin Panel</span></div>
+            <div class="flex items-center gap-4 px-6">
+                <span class="text-sm font-medium">Administrator</span>
+                <a href="../index.html" class="btn btn-outline" style="padding: 0.25rem 0.75rem; font-size: 0.875rem;">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="admin-layout animate-fade-in">
+        <aside class="sidebar">
+            <a href="dashboard.html" class="sidebar-link">
+                <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path></svg>
+                Dasbor
+            </a>
+            <a href="data-siswa.html" class="sidebar-link">
+                <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                Data Siswa
+            </a>
+            <a href="data-guru.html" class="sidebar-link">
+                <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                Data Guru
+            </a>
+            <a href="data-admin.html" class="sidebar-link">
+                <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+                Data Admin
+            </a>
+            <a href="data-jadwal.html" class="sidebar-link active">
+                <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                Data Jadwal
+            </a>
+            <a href="laporan.html" class="sidebar-link">
+                <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                Laporan & Export
+            </a>
+            <a href="pengaturan.html" class="sidebar-link">
+                <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                Pengaturan
+            </a>
+        </aside>
+
+        <main class="main-content">
+            <div class="flex justify-between items-center mb-6">
+                <div>
+                    <h2>Data Jadwal Pelajaran</h2>
+                    <p class="text-slate mt-1">Kelola jadwal mengajar untuk sesi QR otomatis.</p>
+                </div>
+                <button class="btn btn-primary" id="btnTambahJadwal">
+                    <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24" class="mr-2"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+                    Tambah Jadwal
+                </button>
+            </div>
+
+            <div class="glass-card mb-6">
+                <div class="flex gap-4 flex-wrap">
+                    <div class="form-group mb-0" style="width: 200px;">
+                        <select class="form-control" id="filterKelas">
+                            <option value="">Semua Kelas</option>
+                        </select>
+                    </div>
+                    <div class="form-group mb-0" style="width: 200px;">
+                        <select class="form-control" id="filterHari">
+                            <option value="">Semua Hari</option>
+                            <option value="Senin">Senin</option>
+                            <option value="Selasa">Selasa</option>
+                            <option value="Rabu">Rabu</option>
+                            <option value="Kamis">Kamis</option>
+                            <option value="Jumat">Jumat</option>
+                            <option value="Sabtu">Sabtu</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="glass-card">
+                <div class="table-container">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Hari</th>
+                                <th>Waktu</th>
+                                <th>Kelas</th>
+                                <th>Mata Pelajaran</th>
+                                <th>Guru Pengajar</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tbodyJadwal">
+                            <tr><td colspan="6" class="text-center py-4">Memuat data...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="flex justify-between items-center mt-4">
+                    <span class="text-sm text-slate" id="infoTotal"></span>
+                </div>
+            </div>
+        </main>
+
+        <!-- Modal Tambah/Edit Jadwal -->
+        <div id="modalJadwal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.5); z-index:1000; align-items:center; justify-content:center;">
+            <div class="glass-card" style="max-width:500px; width:90%; max-height:90vh; overflow-y:auto; margin:auto; margin-top:5vh;">
+                <h3 id="modalTitle" class="mb-4">Tambah Jadwal Baru</h3>
+                <form id="formJadwal">
+                    <input type="hidden" id="editJadwalId">
+                    
+                    <div class="form-group">
+                        <label class="form-label">Hari *</label>
+                        <select id="inputHari" class="form-control" required>
+                            <option value="">-- Pilih Hari --</option>
+                            <option value="Senin">Senin</option>
+                            <option value="Selasa">Selasa</option>
+                            <option value="Rabu">Rabu</option>
+                            <option value="Kamis">Kamis</option>
+                            <option value="Jumat">Jumat</option>
+                            <option value="Sabtu">Sabtu</option>
+                        </select>
+                    </div>
+
+                    <div class="flex gap-4">
+                        <div class="form-group flex-1">
+                            <label class="form-label">Jam Mulai *</label>
+                            <input type="time" id="inputMulai" class="form-control" required>
+                        </div>
+                        <div class="form-group flex-1">
+                            <label class="form-label">Jam Selesai *</label>
+                            <input type="time" id="inputSelesai" class="form-control" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Kelas *</label>
+                        <select id="inputKelas" class="form-control" required>
+                            <option value="">-- Pilih Kelas --</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Mata Pelajaran *</label>
+                        <select id="inputMapel" class="form-control" required>
+                            <option value="">-- Pilih Mata Pelajaran --</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Guru Pengajar *</label>
+                        <select id="inputGuru" class="form-control" required>
+                            <option value="">-- Pilih Guru --</option>
+                        </select>
+                    </div>
+
+                    <div class="flex gap-4 mt-2">
+                        <button type="submit" class="btn btn-primary flex-1" id="btnSimpanJadwal">Simpan</button>
+                        <button type="button" class="btn btn-outline flex-1" id="btnBatalJadwal">Batal</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/main.js?v=4"></script>
+    <script src="../js/admin-jadwal.js?v=4"></script>
+</body>
+</html>
